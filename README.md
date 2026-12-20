@@ -1,6 +1,6 @@
 # k-geo-mvt
 
-K1813 · 矢量瓦片编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1813 · 矢量瓦片编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Mapbox Vector Tile (MVT) 矢量瓦片命令流解码，支持 ZigZag 有符号增量还原、MoveTo/LineTo/ClosePath 指令解析与范围校验。
 
@@ -11,7 +11,7 @@ Mapbox Vector Tile (MVT) 矢量瓦片命令流解码，支持 ZigZag 有符号�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_mvt;`：
 
 ```sh
-k add kense-labs/k-geo-mvt --version "^0.1.0"
+k add kense-labs/k-geo-mvt --version "^0.1.1"
 k lock
 k audit
 ```
