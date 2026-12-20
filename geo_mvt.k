@@ -1,7 +1,7 @@
 namespace geo_mvt;
 
 import std;
-import .internal.core;
+import .internal.geo_mvt_core;
 
 struct MvtTile {
     ok:           bool = false,
@@ -35,15 +35,15 @@ fn read_tile(extent: i64, geom_type: i64, cmds: const i64[:]) -> MvtTile {
     while i < cmds.len {
         let ci = cmds[i];
         i += 1;
-        let id = core::cmd_id(ci);
-        let cnt = core::cmd_count(ci);
+        let id = geo_mvt_core::cmd_id(ci);
+        let cnt = geo_mvt_core::cmd_count(ci);
         if id == 1 || id == 2 {
             if cnt <= 0 || i + cnt * 2 > cmds.len {
                 return MvtTile { ok: false, rc: 3, .. };
             }
             for k in 0..cnt {
-                cx += core::zigzag_decode(cmds[i]);
-                cy += core::zigzag_decode(cmds[i + 1]);
+                cx += geo_mvt_core::zigzag_decode(cmds[i]);
+                cy += geo_mvt_core::zigzag_decode(cmds[i + 1]);
                 i += 2;
                 verts += 1;
             }

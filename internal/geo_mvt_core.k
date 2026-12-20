@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_mvt_core;
 
 import std;
 
