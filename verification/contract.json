@@ -1,0 +1,8 @@
+{
+  "scope": "Mapbox Vector Tile (MVT) 矢量瓦片命令流解码，支持 ZigZag 有符号增量还原、MoveTo/LineTo/ClosePath 指令解析与范围校验。",
+  "domain": "合法点/线/面指令流、非法几何类型与截断命令共 24 组 MVT 解码验证。",
+  "mutant": [
+    "    if geom_type < 1 || geom_type > 3 {",
+    "    if geom_type < 1 || geom_type > 4 {"
+  ]
+}
