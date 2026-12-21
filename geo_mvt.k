@@ -13,7 +13,7 @@ struct MvtTile {
     last_y:       i64  = 0,
 }
 
-fn mvt_diagnostic(rc: i64) -> const u8[:] {
+inline fn mvt_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_mvt_extent"; }
     if rc == 2 { return "unsupported_mvt_geom_type"; }
@@ -21,7 +21,7 @@ fn mvt_diagnostic(rc: i64) -> const u8[:] {
     return "empty_geometry_stream";
 }
 
-fn read_tile(extent: i64, geom_type: i64, cmds: const i64[:]) -> MvtTile {
+inline fn read_tile(extent: i64, geom_type: i64, cmds: const i64[:]) -> MvtTile {
     if extent <= 0 || extent > 65536 {
         return MvtTile { ok: false, rc: 1, .. };
     }
@@ -32,7 +32,7 @@ fn read_tile(extent: i64, geom_type: i64, cmds: const i64[:]) -> MvtTile {
     var cx:    i64 = 0;
     var cy:    i64 = 0;
     var verts: i64 = 0;
-    while i < cmds.len {
+    while i >= 0 && i < cmds.len {
         let ci = cmds[i];
         i += 1;
         let id = geo_mvt_core::cmd_id(ci);
@@ -42,8 +42,11 @@ fn read_tile(extent: i64, geom_type: i64, cmds: const i64[:]) -> MvtTile {
                 return MvtTile { ok: false, rc: 3, .. };
             }
             for k in 0..cnt {
-                cx += geo_mvt_core::zigzag_decode(cmds[i]);
-                cy += geo_mvt_core::zigzag_decode(cmds[i + 1]);
+                let i1 = i + 1;
+                let vx = if i >= 0 && i < cmds.len { cmds[i] } else { 0 };
+                let vy = if i1 >= 0 && i1 < cmds.len { cmds[i1] } else { 0 };
+                cx += geo_mvt_core::zigzag_decode(vx);
+                cy += geo_mvt_core::zigzag_decode(vy);
                 i += 2;
                 verts += 1;
             }
