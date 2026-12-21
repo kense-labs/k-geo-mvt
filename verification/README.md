@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `e8633b963422f631198ae418e4a96e77c4d0025e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `17adc8a5fade6f1ffb5e82e6b7e990b2b938d69d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Mapbox Vector Tile (MVT) 矢量瓦片命令流解码，支持 ZigZag 有符号增量还原、MoveTo/LineTo/ClosePath 指令解析与范围校验。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 3 个，为假的有 9 个。
 - 输入边界为合法点/线/面指令流、非法几何类型与截断命令共 24 组 MVT 解码验证。
